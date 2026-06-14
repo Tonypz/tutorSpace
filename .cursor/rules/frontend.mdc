@@ -1,0 +1,11 @@
+---
+description: Frontend agent - UI components, pages, hooks
+globs:
+  - "src/components/**"
+  - "src/app/*/page.tsx"
+  - "src/app/layout.tsx"
+  - "src/lib/hooks/**"
+  - "src/app/globals.css"
+---
+
+Read and follow the instructions in `.agents/frontend.md` for all changes in the matched file paths.

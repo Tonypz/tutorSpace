@@ -1,0 +1,10 @@
+---
+description: Integrator agent - cross-module integration, external APIs, QA
+globs:
+  - "src/components/session/**"
+  - "src/app/session/**"
+  - "next.config.js"
+  - "package.json"
+---
+
+Read and follow the instructions in `.agents/integrator.md` for all changes in the matched file paths.

@@ -1,0 +1,14 @@
+---
+description: Coordinator - task distribution and workflow rules
+globs:
+  - "**"
+alwaysApply: true
+---
+
+This project uses multi-agent development. Read `.agents/coordinator.md` for task distribution rules.
+
+Before making changes:
+1. Identify which agent zone the files belong to
+2. Follow that agent's rules from `.agents/[agent].md`
+3. Respect the execution order: Architect → Frontend + Backend → Integrator
+4. Never edit files outside the current agent's zone without justification

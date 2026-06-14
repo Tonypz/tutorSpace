@@ -1,0 +1,9 @@
+---
+description: Architect agent - DB schema, types, API contracts
+globs:
+  - "prisma/**"
+  - "src/lib/types/**"
+  - "src/lib/validators/**"
+---
+
+Read and follow the instructions in `.agents/architect.md` for all changes in the matched file paths.

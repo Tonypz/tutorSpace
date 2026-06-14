@@ -1,0 +1,11 @@
+---
+description: Backend agent - API routes, server logic, Socket.io
+globs:
+  - "src/app/api/**"
+  - "src/server/**"
+  - "src/lib/db.ts"
+  - "src/lib/socket.ts"
+  - "src/lib/jitsi.ts"
+---
+
+Read and follow the instructions in `.agents/backend.md` for all changes in the matched file paths.

@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      Role     @default(STUDENT)
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  teacherSlots    TeacherSlot[]
+  bookingsAsTeacher Booking[] @relation("TeacherBookings")
+  bookingsAsStudent Booking[] @relation("StudentBookings")
+  notesGiven      ProgressNote[] @relation("NotesGiven")
+  notesReceived   ProgressNote[] @relation("NotesReceived")
+}
+
+enum Role {
+  TEACHER
+  STUDENT
+}
+
+model TeacherSlot {
+  id        String   @id @default(cuid())
+  teacherId String
+  startTime DateTime
+  endTime   DateTime
+  isBooked  Boolean  @default(false)
+  teacher   User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  booking Booking?
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  slotId    String   @unique
+  studentId String
+  teacherId String
+  status    BookingStatus @default(CONFIRMED)
+  topic     String?
+  notes     String?
+  createdAt DateTime @default(now())
+
+  slot     TeacherSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  student  User        @relation("StudentBookings", fields: [studentId], references: [id])
+  teacher  User        @relation("TeacherBookings", fields: [teacherId], references: [id])
+  session  Session?
+  whiteboard Whiteboard?
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  bookingId String   @unique
+  jitsiRoom String
+  startedAt DateTime?
+  endedAt   DateTime?
+  recording String?
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  messages Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  sessionId String
+  senderId  String
+  content   String
+  createdAt DateTime @default(now())
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model Whiteboard {
+  id        String   @id @default(cuid())
+  bookingId String   @unique
+  data      String   @default("{}")
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+}
+
+model ProgressNote {
+  id        String   @id @default(cuid())
+  teacherId String
+  studentId String
+  subject   String?
+  text      String
+  rating    Int?
+  createdAt DateTime @default(now())
+
+  teacher User @relation("NotesGiven", fields: [teacherId], references: [id])
+  student User @relation("NotesReceived", fields: [studentId], references: [id])
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  userId    String
+  bookingId String
+  remindAt  DateTime
+  sent      Boolean  @default(false)
+}
